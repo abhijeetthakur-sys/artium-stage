@@ -121,6 +121,17 @@ nav.stuck{background:rgba(16,14,12,.93);backdrop-filter:blur(22px);box-shadow:0 
 .city-empty{font-family:'Newsreader',serif;font-size:14px;color:var(--ink3);
   opacity:.7;margin:4px 0 8px;padding:14px 2px;}
 </style>
+<script src="https://talent-at-artium.vercel.app/avenues.js" data-avenue="stage" data-pill="off" data-arrive-to=".nav-brand img"></script>
+<style>
+/* Talent at Artium: the same button Originals, unMute and ATDP carry, in The Stage's nav type */
+.taa-entry{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(240,235,227,.82);text-decoration:none;white-space:nowrap;cursor:none;transition:color .25s}
+.taa-entry:hover{color:#fff}
+.taa-dots{display:inline-flex;gap:3px}
+.taa-dots i{width:6px;height:6px;border-radius:50%;display:block}
+.taa-dots i:nth-child(1){background:#E8A33D}.taa-dots i:nth-child(2){background:#E00073}.taa-dots i:nth-child(3){background:#4C6FFF}
+@media(hover:none){.taa-entry{cursor:pointer}}
+@media(max-width:700px){.taa-entry .taa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.taa-entry{min-width:32px;justify-content:center}.taa-dots i{width:7px;height:7px}}
+</style>
 </head>
 <body>
 
@@ -132,6 +143,7 @@ nav.stuck{background:rgba(16,14,12,.93);backdrop-filter:blur(22px);box-shadow:0 
     <img src="https://res.cloudinary.com/dd7s6bb58/image/upload/v1786100899/ARTIUM_LOGOMARK_REVERSE-cropped_bdldum.svg" alt="Artium">
   </a>
   <span class="nav-tag">unMute Live</span>
+  <a class="taa-entry" href="https://talent-at-artium.vercel.app/" aria-haspopup="dialog" data-taa-open><span class="taa-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="taa-label">Talent at Artium</span></a>
 </nav>
 
 <!-- CAROUSEL -->
@@ -391,5 +403,13 @@ if (vParam) openVideo(vParam);
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* the header's Talent at Artium button opens the avenue switcher (avenues.js); a plain link if that fails to load */
+document.querySelectorAll('[data-taa-open]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (window.TAA && TAA.open && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); TAA.open(); }
+  });
+});
+</script>
 </body>
 </html>
