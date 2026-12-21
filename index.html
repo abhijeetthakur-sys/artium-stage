@@ -625,7 +625,10 @@ footer{background:var(--black);color:rgba(228,221,212,.7);padding:44px 52px;disp
 <section class="hero">
   <div class="c-wrap">
     <div class="c-slides" id="c-slides">
-      <div class="c-slide on" data-name="Tu Jo Mila · Sudheesh Kakkunath" data-series="unMute Live">
+      <div class="c-slide on" data-name="Chahun Main Ya Naa · Minnu Elsa Varghese" data-series="unMute Live">
+        <img src="https://artium-newsletters.vercel.app/img/unmute-london-mv/carousel.jpg" alt="Chahun Main Ya Naa" style="object-position:center 30%;">
+      </div>
+      <div class="c-slide" data-name="Tu Jo Mila · Sudheesh Kakkunath" data-series="unMute Live">
         <img src="https://artium-newsletters.vercel.app/img/unmute-london-sk/carousel.jpg" alt="Tu Jo Mila" style="object-position:center 30%;">
       </div>
       <div class="c-slide" data-name="Aage Bhi Jaane Na Tu · Preksha Mathur" data-series="unMute Live">
@@ -1213,6 +1216,21 @@ footer{background:var(--black);color:rgba(228,221,212,.7);padding:44px 52px;disp
         <div class="cft"><button class="rbtn"><span>Read this one</span><span class="rarr">&#8250;</span></button><span class="cnum">Vol. I, No. 23</span></div>
       </div>
     </div>
+    <div class="card dkc" data-series="unmute" data-id="minnu" onclick="openReader('minnu')">
+      <div class="thumb">
+        <img class="thumb-photo" src="https://artium-newsletters.vercel.app/img/unmute-london-mv/hero.jpg" alt="Chahun Main Ya Naa">
+        <div class="tveil"></div>
+        <span class="bdg bu">London</span>
+      </div>
+      <div class="cbdy">
+        <p class="cser">unMute Live</p>
+        <p class="cdt">24 Dec 2026 &middot; Issue 24</p>
+        <h2 class="ctit">Chahun Main Ya Naa</h2>
+        <p class="cby">Minnu Elsa Varghese</p>
+        <p class="cex">Hindi is not her language. Minnu Elsa Varghese, a Malayali learner, sings Chahun Main Ya Naa live at unMute London, and gets every word right.</p>
+        <div class="cft"><button class="rbtn"><span>Read this one</span><span class="rarr">&#8250;</span></button><span class="cnum">Vol. I, No. 24</span></div>
+      </div>
+    </div>
     <div class="card dkc" data-series="unmute" data-id="hyderabad" onclick="openReader('hyderabad')">
       <div class="thumb">
         <div class="thumb-fill" style="background:radial-gradient(ellipse 80% 80% at 55% 45%,#3a1008 0%,#2a0c08 40%,#0f0604 100%);">
@@ -1533,6 +1551,7 @@ const DB=[
   {id:'thanika',title:'unMute Live · Mooladhara Moorthy — London',artist:'Thanika Varunkumar',series:'unmute',date:'18 Nov 2026',url:'https://artium-newsletters.vercel.app/unmute-london-tv.html'},
   {id:'preksha',title:'unMute Live · Aage Bhi Jaane Na Tu — London',artist:'Preksha Mathur',series:'unmute',date:'18 Nov 2026',url:'https://artium-newsletters.vercel.app/unmute-london-pm.html'},
   {id:'sudheesh',title:'unMute Live · Tu Jo Mila — London',artist:'Sudheesh Kakkunath',series:'unmute',date:'21 Dec 2026',url:'https://artium-newsletters.vercel.app/unmute-london-sk.html'},
+  {id:'minnu',title:'unMute Live · Chahun Main Ya Naa — London',artist:'Minnu Elsa Varghese',series:'unmute',date:'24 Dec 2026',url:'https://artium-newsletters.vercel.app/unmute-london-mv.html'},
   {id:'kaushiki',title:'Artium Originals · Jo Radhe Ka Prem',artist:'Kaushiki Guha Thakurta',series:'originals',date:'22 Aug 2026',url:'https://artium-newsletters.vercel.app/kaushiki-jo-radhe-ka-prem.html'},
   {id:'paramita',title:'Artium Originals · Hari Hari Naam Japo Re',artist:'Paramita Roy',series:'originals',date:'18 Sep 2026',url:'https://artium-newsletters.vercel.app/paramita-hari-hari-naam-japo-re.html'},
   // unMute performances — Hyderabad
@@ -1541,6 +1560,7 @@ const DB=[
   {id:'v_cHwaOTW3W_s',title:'Mooladhara Moorthy',artist:'Thanika Varunkumar',series:'unmute',ytid:'cHwaOTW3W_s',type:'video'},
   {id:'v_Bg0IC9r5qiE',title:'Aage Bhi Jaane Na Tu',artist:'Preksha Mathur',series:'unmute',ytid:'Bg0IC9r5qiE',type:'video'},
   {id:'v_rv0HpfKsSoE',title:'Tu Jo Mila',artist:'Sudheesh Kakkunath',series:'unmute',ytid:'rv0HpfKsSoE',type:'video'},
+  {id:'v_6mXIgY4jVTg',title:'Chahun Main Ya Naa',artist:'Minnu Elsa Varghese',series:'unmute',ytid:'6mXIgY4jVTg',type:'video'},
   // unMute performances — Bangalore
   {id:'v_Gprj7NRsib0',title:'O Rangrez',artist:'Sparsh Singhal',series:'unmute',ytid:'Gprj7NRsib0',type:'video'},
   {id:'v_9xBfhGA2F2I',title:'Gilehriyaan',artist:'Ananya S G',series:'unmute',ytid:'9xBfhGA2F2I',type:'video'},
@@ -1668,6 +1688,7 @@ const REGISTRY = {
     'unmute-london-tv.html':                'thanika',
     'unmute-london-pm.html':                'preksha',
     'unmute-london-sk.html':                'sudheesh',
+    'unmute-london-mv.html':                'minnu',
   };
 
 const GITHUB_API = 'https://api.github.com/repos/abhijeetthakur-sys/artium-newsletters/contents/';
@@ -1815,6 +1836,13 @@ const NL = {
     url:'https://artium-newsletters.vercel.app/unmute-london-sk.html',
     photo:'https://res.cloudinary.com/dd7s6bb58/image/upload/f_auto,q_auto,w_600/v1797829454/rv0HpfKsSoE-HD_pbm0pc.jpg',
     carouselName:'Tu Jo Mila · Sudheesh Kakkunath',carouselSer:'unMute Live',
+  },
+  minnu:{
+    ser:'unMute Live',serC:'var(--coral2)',
+    tit:'Chahun Main Ya Naa | unMute London',
+    url:'https://artium-newsletters.vercel.app/unmute-london-mv.html',
+    photo:'https://artium-newsletters.vercel.app/img/unmute-london-mv/hero.jpg',
+    carouselName:'Chahun Main Ya Naa · Minnu Elsa Varghese',carouselSer:'unMute Live',
   },
   kaushiki:{
     ser:'Artium Originals',serC:'var(--gold2)',
@@ -2018,6 +2046,8 @@ const FEATURED_QUEUE = [
     artist:'Preksha Mathur', city:'London', label:'New unMute episode', nl:'preksha' },
   { from:'2026-12-21', ytid:'rv0HpfKsSoE', song:'Tu Jo Mila',
     artist:'Sudheesh Kakkunath', city:'London', label:'New unMute episode', nl:'sudheesh' },
+  { from:'2026-12-24', ytid:'6mXIgY4jVTg', song:'Chahun Main Ya Naa',
+    artist:'Minnu Elsa Varghese', city:'London', label:'New unMute episode', nl:'minnu' },
 ];
 const FEATURED = (function(){
   const d = new Date();
